@@ -56,7 +56,35 @@ public enum ErrorCode {
     MEDICAL_SERVICE_NOT_FOUND(7001, "Không tìm thấy thông tin dịch vụ khám", HttpStatus.NOT_FOUND),
     MEDICAL_SERVICE_ALREADY_EXISTS(7002, "Tên dịch vụ khám đã tồn tại trong phạm vi chuyên khoa này", HttpStatus.CONFLICT),
     INVALID_PRICE_RANGE(7003, "Khoảng giá lọc không hợp lệ: minPrice phải nhỏ hơn hoặc bằng maxPrice", HttpStatus.BAD_REQUEST),
-    CONFLICTING_FILTERS(7004, "Bộ lọc xung đột: không thể đồng thời lọc theo specialtyId và generalOnly=true", HttpStatus.BAD_REQUEST);
+    CONFLICTING_FILTERS(7004, "Bộ lọc xung đột: không thể đồng thời lọc theo specialtyId và generalOnly=true", HttpStatus.BAD_REQUEST),
+
+    // Patient Profile domain errors
+    PATIENT_PROFILE_NOT_FOUND(8001, "Không tìm thấy hồ sơ bệnh nhân yêu cầu", HttpStatus.NOT_FOUND),
+    CANNOT_DELETE_PATIENT_PROFILE_WITH_APPOINTMENTS(8002, "Không thể xóa hồ sơ bệnh nhân do đã có lịch hẹn khám liên kết", HttpStatus.CONFLICT),
+
+    // Doctor Schedule domain errors
+    SCHEDULE_NOT_FOUND(9001, "Không tìm thấy lịch làm việc của bác sĩ", HttpStatus.NOT_FOUND),
+    SCHEDULE_ALREADY_EXISTS(9002, "Bác sĩ đã có lịch làm việc trong khung giờ và ngày này", HttpStatus.CONFLICT),
+    ROOM_INACTIVE(9003, "Phòng khám được chọn hiện đang tạm ngưng / bảo trì", HttpStatus.BAD_REQUEST),
+    CANNOT_DELETE_SCHEDULE_WITH_APPOINTMENTS(9004, "Không thể xóa ca trực đã có lịch hẹn của bệnh nhân", HttpStatus.CONFLICT),
+
+    // Appointment domain errors
+    APPOINTMENT_NOT_FOUND(10001, "Không tìm thấy lịch hẹn khám", HttpStatus.NOT_FOUND),
+    SCHEDULE_NOT_AVAILABLE(10002, "Ca trực này hiện không khả dụng để đặt lịch", HttpStatus.BAD_REQUEST),
+    SCHEDULE_FULL(10003, "Ca trực đã đạt số lượng bệnh nhân tối đa", HttpStatus.CONFLICT),
+    INVALID_APPOINTMENT_STATUS_TRANSITION(10004, "Không thể chuyển đổi trạng thái lịch hẹn theo yêu cầu", HttpStatus.BAD_REQUEST),
+
+    // Payment domain errors
+    PAYMENT_NOT_FOUND(11001, "Không tìm thấy thông tin thanh toán", HttpStatus.NOT_FOUND),
+    PAYMENT_ALREADY_EXISTS(11002, "Lịch hẹn này đã được tạo giao dịch thanh toán", HttpStatus.CONFLICT),
+    INVALID_PAYMENT_STATUS(11003, "Trạng thái thanh toán không hợp lệ để thực hiện thao tác này", HttpStatus.BAD_REQUEST),
+
+    // Inventory & Supply domain errors
+    SUPPLY_CATEGORY_NOT_FOUND(12001, "Không tìm thấy danh mục vật tư", HttpStatus.NOT_FOUND),
+    SUPPLIER_NOT_FOUND(12002, "Không tìm thấy nhà cung cấp", HttpStatus.NOT_FOUND),
+    SUPPLY_NOT_FOUND(12003, "Không tìm thấy vật tư y tế", HttpStatus.NOT_FOUND),
+    SUPPLY_SKU_EXISTS(12004, "Mã SKU vật tư đã tồn tại", HttpStatus.CONFLICT),
+    INSUFFICIENT_STOCK(12005, "Số lượng tồn kho khả dụng không đủ để xuất", HttpStatus.BAD_REQUEST);
 
     private final int code;
     private final String message;
